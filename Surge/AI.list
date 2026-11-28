@@ -1,13 +1,14 @@
+# Google AI 在 Gemini_AI.list（排在本列表前面，走 AI-前置）
+
 #OPENAI
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
-DOMAIN-KEYWORD,openai 
+DOMAIN-KEYWORD,openai
 DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chat.com
-
 
 #JB
 DOMAIN-SUFFIX,grazie.ai
@@ -15,24 +16,6 @@ DOMAIN-SUFFIX,api.ai.jetbrains.com.cn
 DOMAIN-SUFFIX,api.app.prod.grazie.aws.intellij.net
 DOMAIN-SUFFIX,jetbrains.ai
 
-#Google
-DOMAIN-SUFFIX,gemini.google.com
-DOMAIN-SUFFIX,gemini.google
-DOMAIN-SUFFIX,ai.google.dev
-DOMAIN-SUFFIX,aistudio.google.com
-DOMAIN-SUFFIX,deepmind.com
-DOMAIN-SUFFIX,deepmind.google
-DOMAIN-SUFFIX,generativeai.google
-DOMAIN-SUFFIX,ai.google.dev
-DOMAIN-SUFFIX,makersuite.google.com
-DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
-DOMAIN-SUFFIX,bard.google.com
-DOMAIN-SUFFIX,makersuite.google.com
-DOMAIN-SUFFIX,generativelanguage.googleapis.com
-DOMAIN-SUFFIX,notebooklm.google
-DOMAIN-SUFFIX,notebooklm.google.com
-
-  
 #Claude
 DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
 DOMAIN-SUFFIX,claude.ai
@@ -47,11 +30,10 @@ DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,anthropic.auth0.com
 DOMAIN-SUFFIX,anthropic-com.ghost.io
 
-
 #Microsoft
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,copilot.microsoft.com
-  
+
 #X
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
@@ -66,16 +48,13 @@ DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursorvm.com
 
-
 #Kiro
 DOMAIN-SUFFIX,kiro.dev
 DOMAIN-SUFFIX,q.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com
 DOMAIN-SUFFIX,kiro.aws.dev
 
-
 #Other
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,meta.ai
-
