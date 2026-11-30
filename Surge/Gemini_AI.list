@@ -33,3 +33,8 @@ DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,businessaicode.googleapis.com
 DOMAIN-SUFFIX,jetski-webchannel.googleapis.com
+
+# Chrome（DevTools 的 AI innovations、Gemini in Chrome、服务端 AI 功能）
+DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,chromemodelexecution-pa.googleapis.com
+DOMAIN-SUFFIX,geminiweb-pa.googleapis.com
