@@ -1,0 +1,40 @@
+# Anthropic / Claude 全部流量走 AI 策略组（2026-12-02 从 AI.list 拆出）
+# NodeDeck 里这条 RULE-SET 排在 Lan.list 前面，带 no-resolve + extended-matching：
+#   排在前面 = 不经过 Lan.list 触发的本地 DNS 解析，statsig.anthropic.com 这类国内 DNS 解析失败的子域名也能命中
+#   no-resolve = 下面的 IP 规则只匹配本来就按 IP 发起的连接，不为它额外解析
+
+# 官方域名
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+
+# 托管在第三方的 Anthropic 专属主机
+DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net
+DOMAIN,anthropic.auth0.com
+DOMAIN,anthropic-com.ghost.io
+DOMAIN,servd-anthropic-website.b-cdn.net
+
+# 云平台上的 Claude 接口（Google Cloud / AWS）
+DOMAIN,claude.googleapis.com
+DOMAIN-WILDCARD,aws-external-anthropic.*.api.aws
+
+# Claude Code / Claude 桌面版的遥测（Sentry 组织 o1158394 是 Anthropic 专属；Datadog US5 接收端与其他 US5 客户共用，只是遥测）
+DOMAIN,o1158394.ingest.us.sentry.io
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,browser-intake-us5-datadoghq.com
+
+# 官方入站 IP 段（docs.anthropic.com/en/api/ip-addresses，2026-12-02）
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve
