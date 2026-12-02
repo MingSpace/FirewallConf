@@ -1,0 +1,9 @@
+# 按进程走 AI（只在 Surge Mac 生效，iOS 拿不到进程信息）
+# NodeDeck 里排在 Gemini_AI.list 之前、国内/局域网直连规则之后：本机回环、国内仍直连，其余全走 AI
+
+# Antigravity App（含 language_server、各 Helper、补丁的 28888/28889 反代）
+PROCESS-NAME,/Applications/Antigravity.app/*
+# Antigravity CLI（agy，Homebrew cask，路径带版本号）
+PROCESS-NAME,/opt/homebrew/Caskroom/antigravity-cli/*/antigravity
+# Antigravity 地区补丁的 443 反代（独立 node 副本）
+PROCESS-NAME,/usr/local/etc/antigravity-region-fix/node
