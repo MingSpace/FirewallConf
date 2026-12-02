@@ -1,7 +1,10 @@
 # AI 相关域名，统一走 AI 策略组。只收主流 AI 厂商的 AI 专用域名；通用 Google / 微软 / GitHub 服务、登录、遥测、CDN 走 FINAL → Proxys
-# NodeDeck 里这条 RULE-SET 必须带 extended-matching：Antigravity 等客户端会按 IP 直连，只能靠 SNI 匹配
+# NodeDeck 里这条 RULE-SET 排在 Lan.list 前面，带 no-resolve + extended-matching：
+#   排在前面 = 不经过 Lan.list 触发的本地 DNS 解析，国内 DNS 解析失败的域名也能命中，不会被 FINAL 的 dns-failed 截走
+#   no-resolve = 下面的 IP 规则只匹配本来就按 IP 发起的连接，不为它额外解析
+#   extended-matching = Antigravity 反代等客户端按 IP 直连，靠 SNI 匹配
+# MacBook 上 Antigravity 补丁用 hosts 劫持的 5 个 Google 域名不放这里，放 AI_Hijacked.list（紧跟 Lan.list）；撤掉补丁后把它们并回本文件
 # 不用 DOMAIN-KEYWORD（openai 会误伤 openaire.eu 等）；补域名先查 v2fly/domain-list-community 对应厂商的文件
-
 #OpenAI
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
@@ -23,14 +26,47 @@ DOMAIN,openai-api.arkoselabs.com
 DOMAIN-SUFFIX,chatgpt.livekit.cloud
 DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
 
-#Anthropic / Claude：单独放在 Anthropic.list（排在 Lan.list 前面，含 IP 段和遥测）
+#Anthropic / Claude（全部流量：官方域名、第三方托管的专属主机、云平台接口、遥测、官方入站 IP 段）
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+
+# 托管在第三方的 Anthropic 专属主机
+DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net
+DOMAIN,anthropic.auth0.com
+DOMAIN,anthropic-com.ghost.io
+DOMAIN,servd-anthropic-website.b-cdn.net
+
+# 云平台上的 Claude 接口（Google Cloud / AWS）
+DOMAIN,claude.googleapis.com
+DOMAIN-WILDCARD,aws-external-anthropic.*.api.aws
+
+# Claude Code / Claude 桌面版的遥测（Sentry 组织 o1158394 是 Anthropic 专属；Datadog US5 接收端与其他 US5 客户共用，只是遥测）
+DOMAIN,o1158394.ingest.us.sentry.io
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,browser-intake-us5-datadoghq.com
+
+# 官方入站 IP 段（docs.anthropic.com/en/api/ip-addresses，2026-12-02 核对）
+IP-CIDR,160.79.104.0/23,no-resolve
+IP-CIDR,153.61.224.0/22,no-resolve
+IP-CIDR6,2607:6bc0::/48,no-resolve
 
 #Google Gemini
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.google
 DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,bard.google.com
-DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,geller-pa.googleapis.com
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
@@ -82,12 +118,9 @@ DOMAIN-SUFFIX,antigravity.google
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity.googleapis.com
 DOMAIN-SUFFIX,antigravity-unleash.goog
-DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
-DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+#cloudcode-pa / daily-cloudcode-pa / aicode / businessaicode / generativelanguage 在 AI_Hijacked.list
 DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
 DOMAIN,cloudaicompanion.googleapis.com
-DOMAIN-SUFFIX,aicode.googleapis.com
-DOMAIN-SUFFIX,businessaicode.googleapis.com
 DOMAIN-SUFFIX,jetski-webchannel.googleapis.com
 
 #Chrome（DevTools 的 AI innovations、Gemini in Chrome、服务端 AI 功能）
