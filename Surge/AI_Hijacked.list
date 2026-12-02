@@ -1,0 +1,10 @@
+# MacBook 上 Antigravity 补丁用 /etc/hosts 劫持到 127.0.0.1 的 5 个 Google AI 域名，走 AI 策略组
+# NodeDeck 里这条 RULE-SET 必须紧跟 Lan.list、带 extended-matching：
+#   MacBook 上这些请求要先命中 Lan.list（127.0.0.0/8）走 DIRECT 进本地 443 反代；反代再按 IP 连上游，靠 SNI 命中这里
+#   mini 等没有劫持的设备直接命中这里
+# 撤掉 Antigravity 补丁后：把这 5 行并回 AI.list，删掉本文件和 NodeDeck 里的 rule-ai-hijacked
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,businessaicode.googleapis.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
