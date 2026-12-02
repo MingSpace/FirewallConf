@@ -52,6 +52,7 @@ DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN-SUFFIX,aiplatform.googleapis.com
 DOMAIN-WILDCARD,*-aiplatform.googleapis.com
+DOMAIN-WILDCARD,aiplatform.*.rep.googleapis.com
 
 #Google DeepMind / NotebookLM / Labs / Colab
 DOMAIN-SUFFIX,deepmind.com
@@ -140,6 +141,10 @@ DOMAIN-SUFFIX,kiro.aws.dev
 DOMAIN,q.us-east-1.amazonaws.com
 DOMAIN,q.eu-central-1.amazonaws.com
 DOMAIN,codewhisperer.us-east-1.amazonaws.com
+
+#Amazon Bedrock（Claude 等模型的 AWS 接口）
+DOMAIN-WILDCARD,bedrock-runtime.*.amazonaws.com
+DOMAIN-WILDCARD,bedrock-mantle.*.api.aws
 
 #Deepseek（国内服务，直连）
 #DOMAIN-SUFFIX,deepseek.com
