@@ -1,21 +1,33 @@
-# AI 相关域名，统一走 AI 策略组（只放 AI 专用域名；通用 Google / 微软服务走 FINAL → Proxys）
+# AI 相关域名，统一走 AI 策略组（只放 AI 专用域名；通用 Google / 微软 / GitHub 服务、登录、遥测、CDN 走 FINAL → Proxys）
 # NodeDeck 里这条 RULE-SET 必须带 extended-matching：Antigravity 等客户端会按 IP 直连，只能靠 SNI 匹配
+# 参考：v2fly/domain-list-community category-ai-!cn、ruleset.skk.moe ai.conf（2026-12-02 对照补齐）
 
-#OPENAI
+#OpenAI
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com
+DOMAIN-SUFFIX,oaistatsig.com
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 DOMAIN-KEYWORD,openai
 DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,chatgpt.com
+DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,chatgpt.livekit.cloud
+DOMAIN-WILDCARD,chatgpt-async-webps-prod-*.webpubsub.azure.com
 
 #Claude
 DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudepages.dev
 DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,antspace.dev
 DOMAIN-SUFFIX,claudeusercontent.com
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claudemcpclient.com
@@ -27,28 +39,63 @@ DOMAIN-SUFFIX,anthropic-com.ghost.io
 #Google Gemini
 DOMAIN-SUFFIX,gemini.google.com
 DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
+DOMAIN-SUFFIX,geller-pa.googleapis.com
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com
+DOMAIN,geminiweb-pa.clients.google.com
+DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN-SUFFIX,gemma.ai
+
+#Google Workspace 里的 Gemini
+DOMAIN,appsgenaiserver-pa.clients.google.com
+DOMAIN,appsgenaiserver-pa.clients6.google.com
+DOMAIN,appsgenaiserver-pa.googleapis.com
 
 #Google AI Studio / 开发者
 DOMAIN-SUFFIX,ai.google.dev
+DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aistudio.google.com
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
+DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN-SUFFIX,generativeai.google
 
-#Google DeepMind / NotebookLM / Colab
+#Google DeepMind / NotebookLM / Colab / Labs
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,notebook.google
+DOMAIN-SUFFIX,notebook.google.com
+DOMAIN,notebooklm-pa.googleapis.com
+DOMAIN,notebooklm.googleapis.com
+DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 DOMAIN-SUFFIX,colab.research.google.com
 DOMAIN-SUFFIX,colab.google
+DOMAIN-SUFFIX,labs.google
+DOMAIN-SUFFIX,labs.google.com
+DOMAIN-SUFFIX,aisandbox-pa.googleapis.com
+DOMAIN-SUFFIX,flow.google
+DOMAIN-SUFFIX,flow.google.com
+DOMAIN-SUFFIX,opal.google
+DOMAIN-SUFFIX,opal.google.com
+DOMAIN-SUFFIX,jules.google
+DOMAIN-SUFFIX,jules.google.com
+DOMAIN-SUFFIX,stitch.withgoogle.com
 
-#Google Antigravity / Gemini Code Assist
+#Google Antigravity / Gemini Code Assist / Gemini CLI
 DOMAIN-SUFFIX,antigravity.google
+DOMAIN,antigravity-pa.googleapis.com
+DOMAIN,antigravity.googleapis.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
 DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com
+DOMAIN,cloudaicompanion.googleapis.com
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,businessaicode.googleapis.com
 DOMAIN-SUFFIX,jetski-webchannel.googleapis.com
@@ -58,20 +105,31 @@ DOMAIN-SUFFIX,aida.googleapis.com
 DOMAIN-SUFFIX,chromemodelexecution-pa.googleapis.com
 DOMAIN-SUFFIX,geminiweb-pa.googleapis.com
 
-#Microsoft
+#Microsoft / GitHub Copilot（bing.com 在 Custom_Proxy.list 里走 Proxys，这里不放）
 DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN,copilot-proxy.githubusercontent.com
+DOMAIN,copilotprodattachments.blob.core.windows.net
 DOMAIN-SUFFIX,copilot.microsoft.com
+DOMAIN-SUFFIX,copilot.cloud.microsoft
+DOMAIN-SUFFIX,copilot.com
 
-#JB
+#JetBrains
 DOMAIN-SUFFIX,grazie.ai
-DOMAIN-SUFFIX,api.app.prod.grazie.aws.intellij.net
+DOMAIN-SUFFIX,grazie.aws.intellij.net
 DOMAIN-SUFFIX,jetbrains.ai
 
-#X
+#xAI
 DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
+DOMAIN-SUFFIX,grok.x.com
+DOMAIN-SUFFIX,grokipedia.com
 
-#Deepseek
+#Meta
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+
+#Deepseek（国内服务，直连）
 #DOMAIN-SUFFIX,deepseek.com
 
 #Cursor
@@ -81,13 +139,65 @@ DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursor-cdn.com
 DOMAIN-SUFFIX,cursorvm.com
 
-#Kiro
+#Kiro / Amazon Q
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kiro.aws.dev
 DOMAIN-SUFFIX,q.us-east-1.amazonaws.com
 DOMAIN-SUFFIX,q.eu-central-1.amazonaws.com
-DOMAIN-SUFFIX,kiro.aws.dev
 
-#Other
+#Windsurf / Codeium
+DOMAIN-SUFFIX,windsurf.com
+DOMAIN-SUFFIX,windsurf.build
+DOMAIN-SUFFIX,codeium.com
+DOMAIN-SUFFIX,codeiumdata.com
+
+#ByteDance 海外 AI（Trae、Coze 国际版）
+DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,coze.com
+DOMAIN-SUFFIX,marscode.com
+
+#Perplexity / Poe
 DOMAIN-SUFFIX,perplexity.ai
+DOMAIN-SUFFIX,perplexity.com
+DOMAIN-SUFFIX,pplx.ai
+DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN-SUFFIX,poe.com
-DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,poecdn.net
+
+#模型 API / 聚合
+DOMAIN-SUFFIX,openrouter.ai
+DOMAIN-SUFFIX,mistral.ai
+DOMAIN-SUFFIX,cohere.com
+DOMAIN-SUFFIX,cohere.ai
+DOMAIN-SUFFIX,groq.com
+DOMAIN-SUFFIX,cerebras.ai
+DOMAIN-SUFFIX,kimi.ai
+DOMAIN-SUFFIX,moonshot.ai
+DOMAIN-SUFFIX,minimax.io
+DOMAIN,gateway.ai.cloudflare.com
+
+#AI 编程工具 / 开发者服务
+DOMAIN-SUFFIX,cloud.zed.dev
+DOMAIN-SUFFIX,devin.ai
+DOMAIN-SUFFIX,deepwiki.com
+DOMAIN-SUFFIX,context7.com
+DOMAIN-SUFFIX,coderabbit.ai
+DOMAIN-SUFFIX,cline.bot
+DOMAIN-SUFFIX,opencode.ai
+DOMAIN-SUFFIX,langchain.com
+DOMAIN-SUFFIX,crewai.com
+DOMAIN-SUFFIX,dify.ai
+DOMAIN-SUFFIX,lmarena.ai
+
+#其他 AI 应用
+DOMAIN-SUFFIX,character.ai
+DOMAIN-SUFFIX,midjourney.com
+DOMAIN-SUFFIX,elevenlabs.io
+DOMAIN-SUFFIX,elevenlabs.com
+DOMAIN-SUFFIX,elevenlabsusercontent.com
+DOMAIN-SUFFIX,manus.im
+DOMAIN-SUFFIX,manuscdn.com
+DOMAIN-SUFFIX,jasper.ai
+DOMAIN-SUFFIX,clipdrop.co
+DOMAIN-SUFFIX,openart.ai
+DOMAIN-SUFFIX,duck.ai
