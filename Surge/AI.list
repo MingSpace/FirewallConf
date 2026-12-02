@@ -1,4 +1,5 @@
-# Google AI 在 Gemini_AI.list（排在本列表前面，走 AI-前置）
+# AI 相关域名，统一走 AI 策略组（只放 AI 专用域名；通用 Google / 微软服务走 FINAL → Proxys）
+# NodeDeck 里这条 RULE-SET 必须带 extended-matching：Antigravity 等客户端会按 IP 直连，只能靠 SNI 匹配
 
 #OPENAI
 DOMAIN-SUFFIX,openai.com
@@ -10,19 +11,12 @@ DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,chat.com
 
-#JB
-DOMAIN-SUFFIX,grazie.ai
-DOMAIN-SUFFIX,api.ai.jetbrains.com.cn
-DOMAIN-SUFFIX,api.app.prod.grazie.aws.intellij.net
-DOMAIN-SUFFIX,jetbrains.ai
-
 #Claude
 DOMAIN-SUFFIX,servd-anthropic-website.b-cdn.net
 DOMAIN-SUFFIX,claude.ai
 DOMAIN-SUFFIX,claude.com
 DOMAIN-SUFFIX,anthropic.com
 DOMAIN-SUFFIX,claudeusercontent.com
-DOMAIN-KEYWORD,claudeusercontent
 DOMAIN-SUFFIX,clau.de
 DOMAIN-SUFFIX,claudemcpclient.com
 DOMAIN-SUFFIX,claudemcpcontent.com
@@ -30,9 +24,48 @@ DOMAIN-SUFFIX,anthropic.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,anthropic.auth0.com
 DOMAIN-SUFFIX,anthropic-com.ghost.io
 
+#Google Gemini
+DOMAIN-SUFFIX,gemini.google.com
+DOMAIN-SUFFIX,gemini.google
+DOMAIN-SUFFIX,bard.google.com
+DOMAIN-SUFFIX,generativelanguage.googleapis.com
+
+#Google AI Studio / 开发者
+DOMAIN-SUFFIX,ai.google.dev
+DOMAIN-SUFFIX,aistudio.google.com
+DOMAIN-SUFFIX,makersuite.google.com
+DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com
+DOMAIN-SUFFIX,generativeai.google
+
+#Google DeepMind / NotebookLM / Colab
+DOMAIN-SUFFIX,deepmind.com
+DOMAIN-SUFFIX,deepmind.google
+DOMAIN-SUFFIX,notebooklm.google
+DOMAIN-SUFFIX,notebooklm.google.com
+DOMAIN-SUFFIX,colab.research.google.com
+DOMAIN-SUFFIX,colab.google
+
+#Google Antigravity / Gemini Code Assist
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,daily-cloudcode-pa.googleapis.com
+DOMAIN-SUFFIX,aicode.googleapis.com
+DOMAIN-SUFFIX,businessaicode.googleapis.com
+DOMAIN-SUFFIX,jetski-webchannel.googleapis.com
+
+#Chrome（DevTools 的 AI innovations、Gemini in Chrome、服务端 AI 功能）
+DOMAIN-SUFFIX,aida.googleapis.com
+DOMAIN-SUFFIX,chromemodelexecution-pa.googleapis.com
+DOMAIN-SUFFIX,geminiweb-pa.googleapis.com
+
 #Microsoft
 DOMAIN-SUFFIX,githubcopilot.com
 DOMAIN-SUFFIX,copilot.microsoft.com
+
+#JB
+DOMAIN-SUFFIX,grazie.ai
+DOMAIN-SUFFIX,api.app.prod.grazie.aws.intellij.net
+DOMAIN-SUFFIX,jetbrains.ai
 
 #X
 DOMAIN-SUFFIX,x.ai
