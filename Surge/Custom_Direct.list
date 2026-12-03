@@ -1,4 +1,10 @@
 ############### Customs ###################
+# > 局域网域名（从 Lan.list 挪来：Lan.list 里有 IP 规则会先触发 DNS 解析，这类域名解析不出来就被 FINAL 的 dns-failed 截走）
+DOMAIN-SUFFIX,lan
+DOMAIN-SUFFIX,localhost
+DOMAIN-SUFFIX,localdomain
+DOMAIN-SUFFIX,home.arpa
+
 # > my domain
 DOMAIN-KEYWORD,xxoob.com
 
@@ -6,7 +12,6 @@ DOMAIN-KEYWORD,xxoob.com
 SRC-PORT,18159
 DOMAIN-KEYWORD,aria2
 DOMAIN-KEYWORD,bittorrent
-SRC-IP,10.0.0.5
 
 DEST-PORT,25
 DEST-PORT,465
