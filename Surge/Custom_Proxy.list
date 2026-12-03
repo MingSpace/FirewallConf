@@ -4,8 +4,9 @@
 #DOMAIN-SUFFIX,notion.so
 #DOMAIN-SUFFIX,notion.site
 
-# > App Store 网页
+# > App Store 网页版跨区（itunes.apple.com 要排在 apple_cdn 前面，那边是直连）
 DOMAIN-SUFFIX,apps.apple.com
+DOMAIN,itunes.apple.com
 
 # > Tesla
 DOMAIN-SUFFIX,tesla.com
