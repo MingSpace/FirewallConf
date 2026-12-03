@@ -1,9 +1,6 @@
 ################ LAN #########################
-#Includes rules for LAN IP addresses and .local suffix.
-DOMAIN-SUFFIX,lan
-DOMAIN-SUFFIX,localhost
-DOMAIN-SUFFIX,localdomain
-DOMAIN-SUFFIX,home.arpa
+#局域网 IP 段。.lan / localhost 等域名规则放在 Custom_Direct.list（这里有 IP 规则会先触发 DNS 解析，域名规则在这里没用）
+#MacBook 上 Antigravity 补丁 hosts 劫持到 127.0.0.1 的请求靠这里的 127.0.0.0/8 直连
 IP-CIDR,0.0.0.0/8
 IP-CIDR,10.0.0.0/8
 IP-CIDR,100.64.0.0/10
