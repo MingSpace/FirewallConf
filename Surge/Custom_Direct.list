@@ -17,4 +17,12 @@ DEST-PORT,25
 DEST-PORT,465
 DEST-PORT,587
 
+# > 1Password：国内不被墙，直连比走 Proxys（Smart 组）更稳（2026-12-03~06 实测）
+DOMAIN-SUFFIX,1password.com
+DOMAIN-SUFFIX,1password.ca
+DOMAIN-SUFFIX,1password.eu
+DOMAIN-SUFFIX,1passwordusercontent.com
+DOMAIN-SUFFIX,1passwordservices.com
+DOMAIN-SUFFIX,agilebits.com
+
 ################## Customs EOF ##################
