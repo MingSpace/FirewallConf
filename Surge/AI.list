@@ -141,8 +141,10 @@ DOMAIN-SUFFIX,x.ai
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grok.x.com
 
-#Meta AI
+#Meta AI / Muse（Muse Spark 网页、Model API api.meta.ai、控制台 dev.meta.ai、Muse Code 都在 meta.ai 下）
 DOMAIN-SUFFIX,meta.ai
+# Meta 账号登录：dev.meta.ai 网页登录和 Muse Code 设备码登录都经它，登录地区要跟 API 一致
+DOMAIN,auth.meta.com
 DOMAIN-SUFFIX,metaaivm.com
 DOMAIN-SUFFIX,metaaiusercontent.com
 
